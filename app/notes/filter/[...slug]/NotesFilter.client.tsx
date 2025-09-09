@@ -59,8 +59,8 @@ import { fetchNotes } from '../../../../lib/api';
 import NoteList from '../../../../components/NoteList/NoteList';
 import type { NoteResponse } from '../../../../lib/api';
 import type { Tag } from '../../../../types/note';
-// import Error from './error';
-// import Loading from '../loading';
+import Error from '../../error';
+import Loading from '../../../loading';
 
 interface NotesFilterProps {
   filter?: string[] | undefined;
@@ -101,8 +101,8 @@ export default function NotesFilterClient({ filter }: NotesFilterProps) {
     refetchOnMount: false,
   });
 
-  //   if (isLoading) return <Loading />;
-  //   if (error) return <Error error={error} />;
+  if (isLoading) return <Loading />;
+  if (error) return <Error error={error} />;
 
   return (
     <div className={css.app}>
